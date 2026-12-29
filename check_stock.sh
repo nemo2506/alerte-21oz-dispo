@@ -110,7 +110,14 @@ send_sms() {
     
     for phone in "${SMS_PHONES[@]}"; do
         echo "[SMS] Envoi du message à $phone..."
-        sms "$phone" "$message" "$SMS_SENDER_ID" && echo "✓ SMS envoyé avec succès à $phone" || echo "✗ Erreur lors de l'envoi du SMS à $phone"
+        local response=$(sms "$phone" "$message" "$SMS_SENDER_ID" 2>&1)
+        local success=$(echo "$response" | jq -r '.success' 2>/dev/null)
+        
+        if [ "$success" = "true" ]; then
+            echo "✓ SMS envoyé avec succès à $phone"
+        else
+            echo "✗ Erreur lors de l'envoi du SMS à $phone"
+        fi
     done
 }
 
