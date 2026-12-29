@@ -17,7 +17,7 @@ check_germany() {
     
     if [ -z "$available" ]; then
         echo "⚠ La size $TAILLE introuvable"
-        echo "not-found" > "$GERMANY_STATE_FILE"
+        echo -n "not-found" > "$GERMANY_STATE_FILE"
         return 1
     fi
     
@@ -40,10 +40,10 @@ check_germany() {
             trigger_alert "Iron Heart Germany" "La size $TAILLE est maintenant EN STOCK !" "$URL_GERMANY"
         fi
         
-        echo "true" > "$GERMANY_STATE_FILE"
+        echo -n "true" > "$GERMANY_STATE_FILE"
     else
         echo "✗ La size $TAILLE est indisponible"
-        echo "false" > "$GERMANY_STATE_FILE"
+        echo -n "false" > "$GERMANY_STATE_FILE"
     fi
 }
 
@@ -61,7 +61,7 @@ check_uk() {
     
     if [ -z "$available" ]; then
         echo "⚠ La size $TAILLE introuvable"
-        echo "not-found" > "$UK_STATE_FILE"
+        echo -n "not-found" > "$UK_STATE_FILE"
         return 1
     fi
     
@@ -84,10 +84,10 @@ check_uk() {
             trigger_alert "Iron Heart UK" "La size $TAILLE est maintenant EN STOCK !" "$URL_UK"
         fi
         
-        echo "true" > "$UK_STATE_FILE"
+        echo -n "true" > "$UK_STATE_FILE"
     else
         echo "✗ La size $TAILLE est indisponible"
-        echo "false" > "$UK_STATE_FILE"
+        echo -n "false" > "$UK_STATE_FILE"
     fi
 }
 
