@@ -124,7 +124,7 @@ send_mail() {
     
     for mail in "${MAIL_RECIPIENTS[@]}"; do
         echo "[MAIL] Envoi du message à $mail..."
-        mail-google "$MAIL_SUBJECT" "$body" "$mail" && echo "✓ Email envoyé avec succès à $mail" || echo "✗ Erreur lors de l'envoi de l'email à $mail"
+        mail-google "$MAIL_SUBJECT" "$body" "$mail" || echo "✗ Erreur lors de l'envoi de l'email à $mail"
     done
 }
 
