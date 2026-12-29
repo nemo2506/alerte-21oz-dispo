@@ -17,7 +17,6 @@ check_germany() {
     
     if [ -z "$available" ]; then
         echo "⚠ La size $TAILLE introuvable"
-        echo -n "not-found" > "$GERMANY_STATE_FILE"
         return 1
     fi
     
@@ -25,25 +24,9 @@ check_germany() {
     
     if [ "$available" = "true" ]; then
         echo "✓ La size $TAILLE est DISPONIBLE"
-        
-        local should_alert=false
-        if [ ! -f "$GERMANY_STATE_FILE" ]; then
-            should_alert=true
-        else
-            local prev_state=$(cat "$GERMANY_STATE_FILE")
-            if [ "$prev_state" != "true" ]; then
-                should_alert=true
-            fi
-        fi
-        
-        if [ "$should_alert" = true ]; then
-            trigger_alert "Iron Heart Germany" "La size $TAILLE est maintenant EN STOCK !" "$URL_GERMANY"
-        fi
-        
-        echo -n "true" > "$GERMANY_STATE_FILE"
+        trigger_alert "Iron Heart Germany" "La size $TAILLE est EN STOCK !" "$URL_GERMANY"
     else
         echo "✗ La size $TAILLE est indisponible"
-        echo -n "false" > "$GERMANY_STATE_FILE"
     fi
 }
 
@@ -61,7 +44,6 @@ check_uk() {
     
     if [ -z "$available" ]; then
         echo "⚠ La size $TAILLE introuvable"
-        echo -n "not-found" > "$UK_STATE_FILE"
         return 1
     fi
     
@@ -69,25 +51,9 @@ check_uk() {
     
     if [ "$available" = "true" ]; then
         echo "✓ La size $TAILLE est DISPONIBLE"
-        
-        local should_alert=false
-        if [ ! -f "$UK_STATE_FILE" ]; then
-            should_alert=true
-        else
-            local prev_state=$(cat "$UK_STATE_FILE")
-            if [ "$prev_state" != "true" ]; then
-                should_alert=true
-            fi
-        fi
-        
-        if [ "$should_alert" = true ]; then
-            trigger_alert "Iron Heart UK" "La size $TAILLE est maintenant EN STOCK !" "$URL_UK"
-        fi
-        
-        echo -n "true" > "$UK_STATE_FILE"
+        trigger_alert "Iron Heart UK" "La size $TAILLE est EN STOCK !" "$URL_UK"
     else
         echo "✗ La size $TAILLE est indisponible"
-        echo -n "false" > "$UK_STATE_FILE"
     fi
 }
 
@@ -221,10 +187,6 @@ if [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
 fi
 
 TAILLE="$1"
-GERMANY_STATE_FILE="/tmp/germany_stock_state_$TAILLE"
-UK_STATE_FILE="/tmp/uk_stock_state_$TAILLE"
-
-rm -f "$GERMANY_STATE_FILE" "$UK_STATE_FILE"
 
 shift
 
