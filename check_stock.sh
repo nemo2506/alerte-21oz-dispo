@@ -175,7 +175,6 @@ Paramètre:
     TAILLE              Taille à monitorer (ex: 38, 36, 33, etc.)
 
 Options:
-    -c, --continuous INTERVAL    Mode continu avec intervalle en secondes (ex: 300 pour 5 min)
     -g, --germany               Vérifier uniquement Iron Heart Germany
     -u, --uk                    Vérifier uniquement Iron Heart UK
     -ns, --no-sound             Désactiver les sons d'alerte
@@ -187,11 +186,12 @@ Options:
 
 Examples:
     $0 38                        # Vérification unique taille 38
-    $0 38 -c 300                 # Vérifier taille 38 toutes les 5 minutes
     $0 38 -sms                   # Avec alertes SMS
     $0 38 -mail                  # Avec alertes Email
-    $0 38 -c 300 -all            # Surveiller continu avec SMS + Email
-    $0 38 -g -c 60 -all          # Germany uniquement avec tous les alertes
+    $0 38 -all -g                # Germany uniquement avec SMS + Email
+
+Crontab (toutes les heures):
+    0 * * * * /path/to/check_stock.sh 38 -all
 
 Tailles disponibles:
     Germany: 30, 31, 32, 33, 34, 35, 36, 38, 40, 42
@@ -224,14 +224,12 @@ TAILLE="$1"
 GERMANY_STATE_FILE="/tmp/germany_stock_state_$TAILLE"
 UK_STATE_FILE="/tmp/uk_stock_state_$TAILLE"
 
+rm -f "$GERMANY_STATE_FILE" "$UK_STATE_FILE"
+
 shift
 
 while [[ $# -gt 0 ]]; do
     case $1 in
-        -c|--continuous)
-            CONTINUOUS="$2"
-            shift 2
-            ;;
         -g|--germany)
             CHECK_UK=false
             shift
@@ -274,17 +272,8 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [ $CONTINUOUS -gt 0 ]; then
-    echo "Mode continu activé - Intervalle: ${CONTINUOUS}s"
-    echo "Appuyez sur Ctrl+C pour arrêter"
-    while true; do
-        $CHECK_GERMANY && check_germany
-        echo ""
-        $CHECK_UK && check_uk
-        echo ""
-        echo "Prochaine vérification dans ${CONTINUOUS}s..."
-        sleep "$CONTINUOUS"
-        echo ""
-    done
+    echo "⚠ Mode continu désactivé. Utilisez crontab pour les vérifications régulières."
+    exit 1
 else
     $CHECK_GERMANY && check_germany
     echo ""

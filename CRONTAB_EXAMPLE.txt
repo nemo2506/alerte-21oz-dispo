@@ -1,0 +1,28 @@
+# ═══════════════════════════════════════════════════════════════════
+# Example crontab configuration for Iron Heart Stock Monitor
+# ═══════════════════════════════════════════════════════════════════
+
+# Check size 38 on both sites every hour and send alerts
+0 * * * * /path/to/check_stock.sh 38 -all >> /var/log/check_stock.log 2>&1
+
+# Check size 36 every hour on Germany only
+0 * * * * /path/to/check_stock.sh 36 -g -all >> /var/log/check_stock.log 2>&1
+
+# Check multiple sizes (run separately)
+0 * * * * /path/to/check_stock.sh 33 -all >> /var/log/check_stock.log 2>&1
+0 * * * * /path/to/check_stock.sh 36 -all >> /var/log/check_stock.log 2>&1
+0 * * * * /path/to/check_stock.sh 38 -all >> /var/log/check_stock.log 2>&1
+
+# To edit your crontab:
+#   crontab -e
+#
+# To list your crontabs:
+#   crontab -l
+#
+# Crontab format: minute hour day month weekday command
+# Examples:
+#   0 * * * *       = Every hour
+#   */30 * * * *    = Every 30 minutes
+#   0 8-23 * * *    = Every hour from 8am to 11pm
+#   0 8,12,18 * * * = At 8am, 12pm, 6pm
+
