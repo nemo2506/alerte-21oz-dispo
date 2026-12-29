@@ -1,0 +1,47 @@
+# .gitignore - GitHub Export
+
+# Logs et logs d'alerte
+*.log
+check_stock.log
+
+# Fichiers d'état local
+/tmp/
+*.state
+*_state_*
+
+# Fichiers de configuration locale
+.env
+.env.local
+secrets.txt
+SECRETS.md
+
+# Fichiers temporaires
+*.tmp
+*.swp
+*.swo
+*~
+
+# Configuration de l'utilisateur
+msmtp.log
+~/.msmtp/
+
+# Fichiers macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Fichiers IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Node modules (si jamais utilisé)
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Fichiers personnels à ajouter ici:
+# /path/to/personal/file
