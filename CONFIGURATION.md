@@ -107,7 +107,7 @@ sudo chmod +x /usr/bin/sms
 
 ```bash
 # Après avoir configuré sms.sh
-/usr/bin/sms "+33634058195" "Test message" "StockAlert"
+/usr/bin/sms "+33612345678" "Test message" "StockAlert"
 ```
 
 ### 6. Test d'envoi Email
