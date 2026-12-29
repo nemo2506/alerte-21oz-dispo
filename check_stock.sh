@@ -29,8 +29,11 @@ check_germany() {
         local should_alert=false
         if [ ! -f "$GERMANY_STATE_FILE" ]; then
             should_alert=true
-        elif grep -q "false" "$GERMANY_STATE_FILE"; then
-            should_alert=true
+        else
+            local prev_state=$(cat "$GERMANY_STATE_FILE")
+            if [ "$prev_state" != "true" ]; then
+                should_alert=true
+            fi
         fi
         
         if [ "$should_alert" = true ]; then
@@ -70,8 +73,11 @@ check_uk() {
         local should_alert=false
         if [ ! -f "$UK_STATE_FILE" ]; then
             should_alert=true
-        elif grep -q "false" "$UK_STATE_FILE"; then
-            should_alert=true
+        else
+            local prev_state=$(cat "$UK_STATE_FILE")
+            if [ "$prev_state" != "true" ]; then
+                should_alert=true
+            fi
         fi
         
         if [ "$should_alert" = true ]; then
