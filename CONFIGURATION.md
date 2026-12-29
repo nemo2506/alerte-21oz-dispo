@@ -77,7 +77,7 @@ Content-Type: application/json
 Authorization: Bearer YOUR_ANDROID_API_TOKEN
 
 {
-  "recipient": "+33634058195",
+  "recipient": "+33612345678",
   "text": "Stock disponible!"
 }
 ```
