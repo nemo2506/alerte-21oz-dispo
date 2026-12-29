@@ -53,17 +53,41 @@ API_URL="http://YOUR_API_HOST:YOUR_API_PORT/api/send-message"
 API_TOKEN="YOUR_API_TOKEN_HERE"
 ```
 
-Cette configuration dépend de votre fournisseur SMS:
+#### Serveur SMS/MMS - Android
 
-**Pour OVH SMS:**
+L'API SMS utilise un **serveur SMS/MMS personnalisé** basé sur l'APK Android:
+- 📱 **Repository:** https://github.com/nemo2506/MS-MMS-RESTFULL
+- 📦 **Type:** Application REST API Android
+- 🔗 **Protocole:** HTTP/REST avec Bearer Token
+- 🏠 **Installation:** Sur un appareil/serveur Android local
+
+**Configuration réseau:**
 ```bash
-API_URL="http://YOUR_SMS_HOST:YOUR_SMS_PORT/api/send-message"
-API_TOKEN="<votre_token_api>"
+# API_URL pointe vers le serveur Android (ex: sur un Raspberry Pi, serveur local)
+API_URL="http://192.168.1.100:8086/api/send-message"
+
+# Token obtenu depuis l'application Android
+API_TOKEN="YOUR_ANDROID_API_TOKEN"
 ```
 
-**Pour d'autres fournisseurs:**
-- Remplacer `API_URL` par le endpoint API de votre fournisseur
-- Remplacer `API_TOKEN` par votre clé API
+**Endpoint API:**
+```bash
+POST /api/send-message
+Content-Type: application/json
+Authorization: Bearer YOUR_ANDROID_API_TOKEN
+
+{
+  "recipient": "+33634058195",
+  "text": "Stock disponible!"
+}
+```
+
+**Setup du serveur Android:**
+1. Cloner: `git clone https://github.com/nemo2506/MS-MMS-RESTFULL.git`
+2. Compiler et installer l'APK sur un appareil Android
+3. Configurer le port d'écoute (ex: 8086)
+4. Générer un token API dans l'app
+5. Configurer l'adresse IP/port dans `sms.sh`
 
 ### 4. Installation système
 

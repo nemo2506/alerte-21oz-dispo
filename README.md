@@ -53,9 +53,48 @@ check_stock.sh
 ├── UK API (ironheart.co.uk)
 └── Alert channels:
     ├── Desktop notifications
-    ├── SMS (via /usr/bin/sms)
-    └── Email (via /usr/bin/mail-google)
+    ├── SMS (via /usr/bin/sms → Android SMS/MMS Server)
+    └── Email (via /usr/bin/mail-google → Gmail)
+
+/usr/bin/sms
+└── MS-MMS-RESTFULL API
+    └── Android SMS/MMS Gateway
+        ├── 📱 SMS delivery
+        └── 📱 MMS delivery
 ```
+
+## SMS Gateway - Android MS-MMS-RESTFULL
+
+The SMS alerts use a **custom Android SMS/MMS REST API server**:
+
+- **Repository:** [nemo2506/MS-MMS-RESTFULL](https://github.com/nemo2506/MS-MMS-RESTFULL)
+- **Platform:** Android REST API
+- **Purpose:** Sends SMS/MMS via Android device on local network
+- **API:** HTTP REST with Bearer Token authentication
+
+### How it works:
+
+1. `check_stock.sh` detects available stock
+2. Calls `/usr/bin/sms` with recipient & message
+3. `sms.sh` sends HTTP request to Android server
+4. Android app delivers SMS via device's modem/network
+
+### Network Setup:
+
+```
+[Linux Machine]  -->  [Android Device/Server]  -->  [Phone Network]
+  check_stock.sh        MS-MMS-RESTFULL            SMS Gateway
+  (api call)           (REST API endpoint)
+```
+
+### Configuration:
+
+See [CONFIGURATION.md](./CONFIGURATION.md) for setup details:
+- API endpoint URL (Android server address)
+- API token authentication
+- Recipient format (+33612345678)
+- Message content
+
 
 ## Files
 
