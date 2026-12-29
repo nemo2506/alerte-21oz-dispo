@@ -5,7 +5,7 @@ source "$CONFIG_DIR/config.sh"
 
 usage() {
     echo "Usage: $0 <destinataire> <message> [senderId]"
-    echo "Exemple: $0 0634058195 \"Bonjour !\" MonService"
+    echo "Exemple: $0 +33612345678 \"Bonjour !\" MonService"
     exit 1
 }
 
