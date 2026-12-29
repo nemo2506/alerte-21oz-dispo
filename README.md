@@ -8,11 +8,11 @@ Multi-channel stock monitoring system for Iron Heart 21oz denim with real-time S
 
 - 🌐 **Dual-site monitoring**: Germany & UK Iron Heart stores
 - 📱 **Multi-channel alerts**: SMS + Email simultaneously
-- ⏰ **Continuous monitoring**: Watch for stock changes
+- ⏰ **Scheduled checks**: Via crontab or systemd
 - 🔔 **Real-time notifications**: Desktop alerts + sounds
 - 🚀 **CLI-based**: Simple bash scripts
-- 📊 **State tracking**: No duplicate alerts
-- 🔧 **Customizable**: Configure sizes, channels, intervals
+- 🔧 **Customizable**: Configure sizes, channels, frequencies
+- 🎯 **Stateless**: No state file side effects
 
 ## Quick Start
 
@@ -29,14 +29,17 @@ See [CONFIGURATION.md](./CONFIGURATION.md) for:
 
 ### 3. Usage
 ```bash
-# Single check
+# Single check - Germany & UK
 ./check_stock.sh 38
 
-# With alerts
-./check_stock.sh 38 -sms -mail
+# With SMS alerts
+./check_stock.sh 38 -sms
 
-# Continuous monitoring (5 min intervals)
-./check_stock.sh 38 -c 300 -all
+# With email alerts
+./check_stock.sh 38 -mail
+
+# With all alerts (SMS + Email)
+./check_stock.sh 38 -all
 
 # Help
 ./check_stock.sh -h
@@ -48,10 +51,9 @@ See [CONFIGURATION.md](./CONFIGURATION.md) for:
 check_stock.sh
 ├── Germany API (ironheartgermany.com)
 ├── UK API (ironheart.co.uk)
-├── State tracking (/tmp)
 └── Alert channels:
     ├── Desktop notifications
-    ├── SMS (via mail-google)
+    ├── SMS (via /usr/bin/sms)
     └── Email (via /usr/bin/mail-google)
 ```
 
@@ -68,46 +70,48 @@ check_stock.sh
 ## Options
 
 ```
--c SECONDS      Continuous mode (e.g., -c 300 for 5 minutes)
 -g              Germany only
 -u              UK only
 -sms            Enable SMS alerts
 -mail           Enable email alerts
 -all            SMS + email
--nd             Disable desktop notifications
--ns             Disable sound alerts
+-h, --help      Show help
 ```
 
 ## Examples
 
 ```bash
-# Monitor size 38 every 5 minutes with all alerts
-./check_stock.sh 38 -c 300 -all
+# Monitor size 38 on both sites with all alerts
+./check_stock.sh 38 -all
 
-# Monitor Germany only, no sound
-./check_stock.sh 38 -g -ns
+# Monitor Germany only with SMS
+./check_stock.sh 38 -g -sms
 
-# Single check with SMS
-./check_stock.sh 38 -sms
+# Monitor UK only with email
+./check_stock.sh 38 -u -mail
 
-# Continuous on both sites, desktop + sound only
-./check_stock.sh 38 -c 600
+# Single check without alerts
+./check_stock.sh 38
 ```
 
 ## Automation
 
-### Crontab (every 5 minutes)
+### Crontab (every hour)
 ```bash
-*/5 * * * * /path/to/check_stock.sh 38 -all
+0 * * * * /path/to/check_stock.sh 38 -all
 ```
 
-### Systemd timer
-See README.md for complete systemd configuration
-
-### Screen session
+### Every 30 minutes
 ```bash
-screen -S stock-monitor -d -m check_stock.sh 38 -c 300 -all
+*/30 * * * * /path/to/check_stock.sh 38 -all
 ```
+
+### Specific hours (8am-10pm)
+```bash
+0 8-22 * * * /path/to/check_stock.sh 38 -all
+```
+
+See [CONFIGURATION.md](./CONFIGURATION.md) for complete crontab setup.
 
 ## Logs
 
